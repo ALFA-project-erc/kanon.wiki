@@ -35,9 +35,9 @@ L'ajout d'un modèle se déroule en deux étapes :
 Il est préférable de commencer par l'ajout dans DISHAS mais la procédure peut être inversée si la fonction a déja été créée.
 
 Trois différents cas peuvent être rencontrés :
-- [**Ni la fonction python, ni le modèle dans DISHAS ne sont définis**]()
-- [**La fonction python existe déjà pour le modèle à créer**]()
-- [**Il existe une fonction générale pour plusieurs modèles**]()
+- [**Ni la fonction python, ni le modèle dans DISHAS ne sont définis**](#ni-fonction-ni-mod%C3%A8le)
+- [**La fonction python existe déjà pour le modèle à créer**](#fonction-déjà-existante)
+- [**Il existe une fonction générale pour plusieurs modèles**](#fonction-pour-plusieurs-modèles)
 
 ## Ni fonction, ni modèle
 
@@ -62,8 +62,6 @@ Trois différents cas peuvent être rencontrés :
 8. Sélectionner les paramètres utilisés par la fonction (`Ctrl+Clic` ou `⌘+Clic` pour sélectionner plusieurs paramètres à la fois)
     * ⚠️ ATTENTION : Si un des paramètres utilisés dans la fonction ne semble pas avoir d'équivalence dans la liste affichées dans DISHAS, [l'ajouter à ce document](https://docs.google.com/document/d/1SaI57R8fmdk5tXbbzVJobLE-RCidKp8PeHPxEhunXoE/edit?usp=sharing)
 
-![param](uploads/0a89eb2e1bbfacd669ec58461c632696/param.png)
-
 9. Appuyer sur le bouton vert ✅ sur la droite de manière à générer les formulaires pour ajouter des informations relatives aux paramètres
 
 10. Facultatif : pour chacun des paramètres, remplir les informations les concernants ("LaTeX name", "Default value", "Python variable designation", etc.)
@@ -71,8 +69,6 @@ Trois différents cas peuvent être rencontrés :
 11. Une fois le formulaire rempli et que les informations ne nécessitent pas de retouches, cocher "Publish online" et soumettre le formulaire
 
 12. Un message contenant différents templates de code devrait s'afficher : ils pourront être copiés/collés pour aider à la saisie du code python
-
-![model](uploads/0aec34341c692eeebdbfbf01dd54c6d3/model.png)
 
 ### Créer la fonction en Python
 
@@ -156,17 +152,12 @@ def test_sun_equ_1():
 
 22. Copier les imports et variables globales dans l'invite de commande comme écrit dans le bloc de code **Python console** généré à l'ajout du modèle dans DISHAS
 
-![console](uploads/eaee68e8540f622f66681876a578e65b/console.png)
-
 23. Appuyer sur `Entrée` de manière à voir apparaître une nouvelle ligne `In[3]`
 
 24. Copier ensuite l'intégralité de la fonction dans l'invite de commande
 
-![model](uploads/a5cac37775bb04874610565789818968/model.png)
 
 25. Copier la dernière ligne du bloc **Python console** généré à l'ajout du modèle dans DISHAS et lancer la commande avec `Entrée`
-
-![test](uploads/dd26e9f5affc1e249d2c15d0d6e62b8a/test.png)
 
 26. Copier le résultat obtenu et le coller à l'intérieur de la fonction modifiée précédemment [`test_models.py`](https://github.com/legau/kanon/blob/master/kanon/models/tests/test_models.py)
     * `assert` et `allclose()` permettent de faire une assertion d'équivalence, nécessaire pour comparer des valeurs flottantes avec des imprécisions d'arrondis selon les environnements d'exécution
@@ -237,15 +228,13 @@ def mercury_anomaly_equation_mean_dist_0(x, param_0):
     return DEG * __math.atan(utils.product_sine_0(x, param_0) / (60 + param_0 * __math.cos(x * RAD)))
 ```
 
-3. Voir [Ajout d'un modèle dans DISHAS](#ajout-dun-modele-dans-dishas)
+3. Voir [Ajout d'un modèle dans DISHAS](#ajout-dun-modèle-dans-dishas)
 
 ### Modifier la fonction en Python
 
 #### Modification de `models.py`
 
 4. Dans la bonne catégorie du fichier [`models.py`](https://github.com/legau/kanon/blob/master/kanon/models/models.py), copier/coller le bloc de code **models.py** sauf la dernière ligne et coller le contenu sur la fonction sélectionnée de manière à en remplacer la première ligne ainsi que le commentaire de la fonction
-
-![copie](uploads/b83ff11e07bf48cde69d810632236cf7/copie.png)
 
 ``` python
 def mercury_ano_equ_mean_dist_0(x, R):
@@ -278,13 +267,9 @@ def mercury_ano_equ_mean_dist_0(x, R):
 
 7. Rechercher si, sur le curseur à droite de l'écran, se trouve un marqueur orangé indiquant une erreur :
 
-![curseur](uploads/1cee2188b580b22f86d4bc69427c499d/curseur.png)
-
 | Le marqeur orange est présent | Le marqueur n'est pas présent |
 |-------------------------------|-------------------------------|
 | Cliquer dessus pour se positionner au bon endroit du fichier <br> Modifier le nom du test de manière à ce qu'il suive la syntaxe `test_(FUNCTION-NAME)`  et modifier aussi le nom de la fonction au sein du test qui est précédée de `md.` | Si ce n'est pas le cas, se placer à la fin du fichier et coller le bloc **test_models.py** de code généré à l'ajout du modèle dans DISHAS
-
-![teeest](uploads/8976f339ee95d5ab1e4da8fdf91223f4/teeest.png) |
 
 #### Exécution dans la console
 
@@ -319,7 +304,7 @@ def planet_center_equ(x, e):
     )
 ```
 
-3. Voir [Ajout d'un modèle dans DISHAS](#ajout-dun-modele-dans-dishas)
+3. Voir [Ajout d'un modèle dans DISHAS](#ajout-dun-modèle-dans-dishas)
 
 ### Modification de la fonction
 
